@@ -1,0 +1,82 @@
+html,body,#root{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif}
+.app{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  background: #ffdde1;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: 1s;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  animation: float 2s infinite ease-in-out;
+  transition: 0.5s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.message-card h2 {
+  color: #ff4e8a;
+}
+
+.final-message {
+  font-size: 2rem;
+  color: white;
+  animation: zoomIn 1.5s ease-in-out;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Zoom Animation */
+@keyframes zoomIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Celebration Background */
+.celebration {
+  background: radial-gradient(circle, #ff4e8a, #ff0000);
+  animation: backgroundPulse 2s infinite;
+}
+
+@keyframes backgroundPulse {
+  0% { background-color: #ff4e8a; }
+  50% { background-color: #ff0000; }
+  100% { background-color: #ff4e8a; }
+}
+
+/* Flower + Cracker effect */
+.celebration::before {
+  content: "🎉";
+  position: absolute;
+  font-size: 2rem;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  0% { top: -10%; left: 50%; }
+  100% { top: 110%; left: 50%; }
+}
